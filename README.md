@@ -107,7 +107,12 @@ probabilities. These results should not be read as real-world performance withou
 
 ## 👥 Team
 
-Aseel Muhammed Elsayed · Yehia Hassan Ahmed · Aya Nasser Mohamed · Sama Mohamed Mahmoud · Youssif Yasser Said · Sara Ashraf Ali
+Aseel Muhammed Elsayed ·
+Yehia Hassan Ahmed ·
+Aya Nasser Mohamed ·
+Sama Mohamed Mahmoud · 
+Youssif Yasser Said ·
+Sara Ashraf Ali
 
 *AIE323 Data Mining · Alamein International University · Faculty of Computer Science & Engineering*
 
