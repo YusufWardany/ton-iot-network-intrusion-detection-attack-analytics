@@ -1,0 +1,6 @@
+# Extra packages for running the notebooks locally (Colab already has most of them)
+-r requirements.txt
+matplotlib
+seaborn
+imbalanced-learn
+jupyter

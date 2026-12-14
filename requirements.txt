@@ -1,0 +1,10 @@
+# Versions used to train the saved models (models/*.joblib). Keep scikit-learn identical to the
+# version that produced the .joblib files, otherwise loading may fail or warn.
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+joblib==1.6.0
+streamlit==1.68.0
+plotly==7.2.0
+requests==2.34.2

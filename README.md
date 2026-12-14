@@ -1,117 +1,116 @@
-# 🛡️ ToN-IoT Network Intrusion Detection & Attack Analytics
+# 🛡️ IoT Network Intrusion & Cyberattack Detection
 
-A Data Mining project that uses machine learning to detect network attacks, classify malicious traffic, and analyze network activity through an interactive dashboard.
+![Project cover](assets/cover.png)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
-  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" />
-  <img src="https://img.shields.io/badge/Dashboard-Streamlit-red?logo=streamlit" />
-  <img src="https://img.shields.io/badge/Status-In%20Progress-yellow" />
-</p>
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 
----
+An end-to-end data-mining application that detects malicious connections in IoT network traffic, names the attack family,
+flags anomalies without labels, and serves it all in an interactive Streamlit dashboard.
 
-## 🎯 Project Overview
+<!-- After deploying, paste your app link below and delete these comment marks:
+🚀 **[Live app](https://YOUR-APP.streamlit.app)**
+-->
+🎬 **[Demo video](https://drive.google.com/file/d/1bJdXv9v-cBQhsjR4y-UuDQgLFhufhhg1/view?usp=sharing)** · 📄 **[Project report](report/Project_Report.pdf)**
 
-Using the **ToN-IoT Network Traffic Dataset**, this project aims to:
+## ✨ Highlights
 
-- Analyze normal and malicious network traffic.
-- Detect attacks using machine learning.
-- Classify different attack categories.
-- Explore anomalies and important network features.
-- Present insights through a Streamlit dashboard.
+| Binary F1 | False-alarm rate | Attack-type macro-F1 | Flows analysed |
+|:---:|:---:|:---:|:---:|
+| **0.9991** | **0.45%** | **0.968** | **190,474** |
 
-## 🔄 Project Workflow
+- **Detection** (normal vs attack) and **classification** into 9 attack types plus normal
+- **Unsupervised anomaly detection** with Isolation Forest, trained on normal traffic only
+- **Leakage-aware evaluation:** IP addresses and source port are removed, even though keeping them scores higher
+- **AI assistant** that answers from the real data and shows its evidence
+- **What-If simulator** for flows, decision thresholds and whole batches
 
-```mermaid
-flowchart TD
-    A[ToN-IoT Dataset] --> B[Data Exploration]
-    B --> C[Data Preprocessing]
-    C --> D[Feature Selection & PCA]
-    D --> E[Machine Learning]
-    E --> F[Model Evaluation]
-    F --> G[Streamlit Dashboard]
-    G --> H[Traffic Analysis & Prediction]
-```
+## 🖥️ The app
 
-## 🧠 Main Tasks
+![Attack analytics dashboard](assets/app_analytics.png)
 
-| Member | Assigned Work |
+| Score traffic | Model performance |
 |---|---|
-| 01 | Dataset Understanding & EDA |
-| 02 | Data Cleaning & Preprocessing |
-| 03 | Binary Classification |
-| 04 | Multiclass Classification |
-| 05 | PCA, Feature Selection & Anomaly Detection |
-| 06 | Model Integration & Dashboard |
+| ![Scoring page](assets/app_score.png) | ![Performance page](assets/app_performance.png) |
+| **What-If simulator** | **AI assistant** |
+| ![What-If page](assets/app_whatif.png) | ![Assistant page](assets/app_assistant.png) |
 
-Each member has a dedicated folder containing `TASK.md` and a `work` directory for their deliverables.
+## 🔍 Data insights
 
-## 📊 Dashboard Preview
+**TON_IoT network dataset** (UNSW Canberra): 211,043 Zeek connection records × 44 columns, 190,474 after removing duplicates.
 
-*Screenshots will be added after implementation.*
+![Class distribution](assets/class_distribution.png)
 
-### Dashboard Overview
-![Dashboard Overview](images/dashboard-overview.png)
+Each attack leaves a fingerprint in connection states and destination ports:
 
-### Traffic Analysis
-![Traffic Analysis](images/traffic-analysis.png)
+| Connection state by type | Destination ports by type |
+|---|---|
+| ![Connection states](assets/connection_states.png) | ![Ports](assets/ports.png) |
 
-### Attack Analytics
-![Attack Analytics](images/attack-analytics.png)
+![Feature importance](assets/feature_importance.png)
 
-### Model Performance
-![Model Performance](images/model-performance.png)
+## 📈 Results (held-out test set, 38,095 flows)
 
-### Prediction Results
-![Prediction Results](images/prediction-results.png)
+| Task | Model | Key metrics |
+|---|---|---|
+| Binary detection | Random Forest | F1 0.9991 · precision 0.9987 · recall 0.9994 |
+| Attack type (10 classes) | Random Forest (tuned) | macro-F1 0.968 · accuracy 0.988 · MITM recall 0.82 |
+| Baseline | Most frequent class | F1 0.876 with 100% false alarms · macro-F1 0.036 |
+| Anomaly detection | Isolation Forest | ROC-AUC 0.905 · 83% recall at 10% false alarms |
 
-## 🛠️ Technologies
+![Binary evaluation](assets/binary_evaluation.png)
 
-- Python
-- Pandas & NumPy
-- Scikit-learn
-- Matplotlib & Seaborn
-- Streamlit
-- Jupyter Notebook
-- Git & GitHub
+| Multiclass confusion matrix | Anomaly detection by type |
+|---|---|
+| ![Confusion matrix](assets/confusion_matrix.png) | ![Isolation Forest](assets/anomaly_detection.png) |
 
-## 📁 Repository Structure
+![PCA](assets/pca.png)
 
-```text
-├── members/
-│   ├── member-01-dataset-eda/
-│   ├── member-02-data-preprocessing/
-│   ├── member-03-binary-classification/
-│   ├── member-04-multiclass-classification/
-│   ├── member-05-advanced-analysis/
-│   └── member-06-dashboard-integration/
-├── images/              # Project screenshots
-├── data/                # Dataset (not committed)
-├── notebooks/
-├── src/
-├── models/
-├── dashboard/
-├── reports/
-├── requirements.txt
-└── README.md
+Also compared: Naïve Bayes, Logistic Regression, Decision Tree, SMOTE vs class weighting, PCA, DBSCAN and
+filter / wrapper / embedded feature selection.
+
+## ⚙️ Run locally
+
+```bash
+git clone https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics.git
+cd ton-iot-network-intrusion-detection-attack-analytics
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## 📚 Dataset
+Tests: `pip install pytest && python -m pytest -q tests/`
 
-**ToN-IoT Network Traffic Dataset**
+**Optional LLM phrasing:** add `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` to Streamlit secrets
+(see `.streamlit/secrets.toml.example`). The assistant works without them.
 
-Official source: [UNSW Canberra Cyber](https://research.unsw.edu.au/projects/toniot-datasets)
+## 🗂️ Structure
+
+```
+app.py          Streamlit dashboard
+src/            features, assistant, what-if logic
+models/         trained pipelines
+notebooks/      full workflow and bonus verification
+artifacts/      saved results and sample CSVs
+data/           compressed dataset
+tests/          automated tests
+report/         report and screenshots
+assets/         README images
+```
+
+## ⚠️ Limitations
+
+Single simulated test-bed, flow-level features only, a small MITM class, a random (not time-based) split, and uncalibrated
+probabilities. These results should not be read as real-world performance without further validation.
 
 ## 👥 Team
 
-**Data Mining Project – Team Members**
+Aseel Muhammed Elsayed · Yehia Hassan Ahmed · Aya Nasser Mohamed · Sama Mohamed Mahmoud · Youssif Yasser Said · Sara Ashraf Ali
 
-See the [`members`](members/) directory for individual responsibilities and contributions.
+*AIE323 Data Mining · Alamein International University · Faculty of Computer Science & Engineering*
 
----
+## 📚 References
 
-<p align="center">
-  <b>Built with Python, Machine Learning & Streamlit</b><br/>
-  <sub>Academic Data Mining Project</sub>
-</p>
+N. Moustafa, “A new distributed architecture for evaluating AI-based security systems at the edge: Network TON_IoT datasets,” *Sustainable Cities and Society*, 2021.
