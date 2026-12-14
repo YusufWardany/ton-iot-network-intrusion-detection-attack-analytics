@@ -105,14 +105,18 @@ assets/         README images
 Single simulated test-bed, flow-level features only, a small MITM class, a random (not time-based) split, and uncalibrated
 probabilities. These results should not be read as real-world performance without further validation.
 
-## 👥 Team
+### Team Members
 
-Aseel Muhammed Elsayed ·
-Yehia Hassan Ahmed ·
-Aya Nasser Mohamed ·
-Sama Mohamed Mahmoud · 
-Youssif Yasser Said ·
-Sara Ashraf Ali
+1. Youssif Yasser Said
+2. Yehia Hassan Ahmed
+3. Aya Nasser Mohamed
+4. Sama Mohamed Mahmoud
+5. Aseel Muhammed Elsayed
+6. Sara Ashraf Ali
+
+**AIE323 – Data Mining**  
+Faculty of Computer Science & Engineering  
+Alamein International University
 
 *AIE323 Data Mining · Alamein International University · Faculty of Computer Science & Engineering*
 
