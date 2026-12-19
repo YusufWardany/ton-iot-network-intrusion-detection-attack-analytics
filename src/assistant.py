@@ -17,16 +17,16 @@ import numpy as np
 import pandas as pd
 
 TYPE_SYNONYMS = {
-    "normal": ["normal", "benign", "legitimate", "طبيعي"],
-    "backdoor": ["backdoor", "back door", "باك دور"],
-    "ddos": ["ddos", "distributed denial", "distributed dos"],
-    "dos": ["dos", "denial of service", "denial-of-service"],
+    "normal": ["normal", "benign", "legitimate", "طبيعي", "عادي"],
+    "backdoor": ["backdoor", "back door", "باك دور", "باب خلفي"],
+    "ddos": ["ddos", "distributed denial", "distributed dos", "حجب الخدمة الموزع", "دي دوس"],
+    "dos": ["dos", "denial of service", "denial-of-service", "حجب الخدمة"],
     "injection": ["injection", "sql injection", "sqli", "code injection", "حقن"],
-    "mitm": ["mitm", "man in the middle", "man-in-the-middle", "spoofing"],
-    "password": ["password", "brute force", "brute-force", "credential", "باسورد", "كلمة المرور"],
-    "ransomware": ["ransomware", "ransom", "فدية"],
-    "scanning": ["scanning", "scan", "port scan", "probe", "probing", "مسح"],
-    "xss": ["xss", "cross site", "cross-site"],
+    "mitm": ["mitm", "man in the middle", "man-in-the-middle", "spoofing", "رجل في المنتصف", "الرجل في المنتصف"],
+    "password": ["password", "brute force", "brute-force", "credential", "باسورد", "كلمة المرور", "تخمين"],
+    "ransomware": ["ransomware", "ransom", "فدية", "رانسوم"],
+    "scanning": ["scanning", "scan", "port scan", "probe", "probing", "مسح", "فحص المنافذ", "سكان"],
+    "xss": ["xss", "cross site", "cross-site", "اكس اس اس"],
 }
 NUMERIC_ALIASES = {
     "duration": ["duration", "time", "long", "مدة"],
@@ -45,7 +45,10 @@ MODEL_ALIASES = {
     "Dummy (baseline)": ["dummy", "baseline"],
 }
 
+F_RAW_INPUTS = list(range(33))   # 15 numeric + 18 categorical raw model inputs (see src/features.py)
+
 SUGGESTED_QUESTIONS = [
+    "Describe the data",
     "How many records and attack types are in the dataset?",
     "Which model is best for binary detection and what are its precision and recall?",
     "What is the recall for mitm attacks?",
@@ -67,8 +70,21 @@ class Answer:
     facts: dict = field(default_factory=dict)
 
 
+_AR_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ؤ": "و", "ئ": "ي", "ـ": ""})
+_AR_DIACRITICS = re.compile(r"[\u064B-\u0652\u0670]")
+
+
+def normalize(text: str) -> str:
+    """lower-case + Arabic normalisation (alef forms, taa marbuta, alef maqsura, diacritics, tatweel)."""
+    return _AR_DIACRITICS.sub("", str(text).lower().strip()).translate(_AR_MAP)
+
+
+def is_arabic(text: str) -> bool:
+    return bool(re.search(r"[\u0600-\u06FF]", str(text)))
+
+
 def _has(q, words):
-    return any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", q) for w in words)
+    return any(re.search(r"(?<![a-z])" + re.escape(normalize(w)) + r"(?![a-z])", q) for w in words)
 
 
 def _pct(x):
@@ -76,23 +92,24 @@ def _pct(x):
 
 
 class ProjectAssistant:
-    def __init__(self, results: dict, data: pd.DataFrame, test_preds: pd.DataFrame | None = None):
+    def __init__(self, results: dict, data: pd.DataFrame, test_preds: pd.DataFrame | None = None,
+                 model_versions: dict | None = None):
+        self.versions = model_versions
         self.r = results
         self.df = data
         self.tp = test_preds
 
     # ----------------------------------------------------------- parsing helpers
     def _types_in(self, q):
-        found = []
-        # check multi-word / specific names first so "ddos" is not also read as "dos"
-        for t in sorted(TYPE_SYNONYMS, key=lambda k: -max(len(s) for s in TYPE_SYNONYMS[k])):
-            for s in TYPE_SYNONYMS[t]:
-                if _has(q, [s]):
-                    if t == "dos" and _has(q, ["ddos", "distributed"]) and not re.search(r"(?<![a-z])dos(?![a-z])", q):
-                        continue
+        pairs = sorted(((normalize(syn), t) for t, syns in TYPE_SYNONYMS.items() for syn in syns), key=lambda x: -len(x[0]))
+        found, rest = [], q
+        for syn, t in pairs:
+            pat = r"(?<![a-z])" + re.escape(syn) + r"(?![a-z])"
+            if re.search(pat, rest):
+                if t not in found:
                     found.append(t)
-                    break
-        return list(dict.fromkeys(found))
+                rest = re.sub(pat, " ", rest)
+        return found
 
     def _numeric_in(self, q):
         return [c for c, al in NUMERIC_ALIASES.items() if _has(q, al)]
@@ -102,52 +119,121 @@ class ProjectAssistant:
 
     # ----------------------------------------------------------- public
     def answer(self, question: str, uploaded: pd.DataFrame | None = None) -> Answer:
-        q = question.lower().strip()
+        ans = self._route(question, uploaded)
+        if is_arabic(question) and ans.intent != "unknown":
+            ans.text = "📌 الإجابة محسوبة من بيانات ونتائج المشروع:\n\n" + ans.text
+        elif is_arabic(question):
+            ans.text = ("أقدر أجاوب بس من بيانات ونتائج المشروع، والسؤال ده مش مرتبط بيها. جرّب تسأل عن الداتا، أو الموديلات، "
+                        "أو نوع هجوم معين، أو الملف اللي رفعته.\n\n" + ans.text)
+        return ans
+
+    def _route(self, question: str, uploaded: pd.DataFrame | None = None) -> Answer:
+        q = normalize(question)
         if not q:
             return self._help()
         types, nums, models = self._types_in(q), self._numeric_in(q), self._model_in(q)
-        task = "multiclass" if _has(q, ["multiclass", "multi-class", "category", "categories", "attack type classification", "family", "families"]) else "binary"
+        task = "multiclass" if _has(q, ["multiclass", "multi-class", "category", "categories", "attack type classification",
+                                        "family", "families", "نوع الهجوم", "انواع الهجمات"]) else "binary"
 
-        if q in ("help", "?", "مساعدة") or _has(q, ["what can you", "what can i ask", "examples of questions", "help me"]):
+        if q in ("help", "?", "مساعدة", "مساعده") or _has(q, ["what can you", "what can i ask", "examples of questions", "help me",
+                                                               "ساعدني", "تقدر تعمل ايه", "اسال عن ايه", "امثلة"]):
             return self._help()
-        if _has(q, ["upload", "uploaded", "my file", "my data", "my csv", "batch", "ملفي", "الملف"]):
+        if _has(q, ["upload", "uploaded", "my file", "my data", "my csv", "batch", "ملفي", "الملف", "رفعته", "المرفوع"]):
             return self._uploaded(uploaded)
-        if _has(q, ["isolation", "anomaly", "anomalies", "unsupervised", "dbscan", "cluster", "clusters", "clustering"]):
+        if _has(q, ["model version", "versions", "version", "deployed model", "candidate", "compact", "17 or 18", "18 or 17",
+                    "نسخة الموديل", "نسخ الموديل", "النسخة"]):
+            return self._versions()
+        if _has(q, ["isolation", "anomaly", "anomalies", "unsupervised", "dbscan", "cluster", "clusters", "clustering",
+                    "شذوذ", "غير طبيعي", "تجميع", "كلاستر"]):
             return self._anomaly(q)
-        if _has(q, ["pca", "principal", "dimensionality"]):
+        if _has(q, ["pca", "principal", "dimensionality", "تقليل الابعاد", "المكونات الرئيسية"]):
             return self._pca()
-        if _has(q, ["leak", "leakage", "ip address", "ip addresses", "ablation", "drop", "dropped"]):
+        if _has(q, ["leak", "leakage", "ip address", "ip addresses", "ablation", "drop", "dropped", "near duplicate",
+                    "near-duplicate", "تسريب", "تسرب", "عناوين ip", "الايبي"]):
             return self._leakage()
-        if _has(q, ["feature selection", "mutual information", "sfs", "sequential", "variance threshold", "selected features"]):
+        if _has(q, ["feature selection", "mutual information", "sfs", "sequential", "variance threshold", "selected features",
+                    "اختيار الخصائص", "اختيار الفيتشرز"]):
             return self._feature_selection()
-        if _has(q, ["important", "importance", "feature", "features", "matter", "influential", "أهم"]):
+        describe_words = ["describe the data", "describe the dataset", "describe data", "describe dataset", "about the data",
+                          "about the dataset", "overview", "summary of the data", "summarize the data", "dataset summary",
+                          "what is the data", "what is the dataset", "which dataset", "what dataset", "what data",
+                          "columns", "attributes", "schema", "variables", "fields",
+                          "اوصف", "وصف", "عن الداتا", "عن البيانات", "الداتاسيت", "ملخص", "الاعمدة", "الخصائص الموجودة"]
+        if not types and (_has(q, describe_words) or q in ("describe", "data", "dataset", "الداتا", "البيانات")
+                          or (_has(q, ["describe", "explain", "what", "tell", "اشرح", "ايه", "ما هي", "ماهي", "عرفني", "احكي", "قولي"])
+                              and _has(q, ["data", "dataset", "الداتا", "البيانات", "الداتاسيت"])
+                              and not _has(q, ["how many", "كام", "عدد", "كم"]))):
+            return self._describe()
+        if _has(q, ["important", "importance", "feature", "features", "matter", "influential", "predictive",
+                    "اهم", "اهمية", "الخصائص المهمة", "الفيتشرز"]):
             return self._importance(task)
-        if _has(q, ["confuse", "confused", "confusion", "mistake", "mistaken", "misclassif", "mix up", "mixed up"]):
+        if _has(q, ["confuse", "confused", "confusion", "mistake", "mistaken", "misclassif", "mix up", "mixed up",
+                    "بيتلخبط", "لخبطة", "الخلط", "يخلط", "مصفوفة الالتباس"]):
             return self._confusions()
-        if _has(q, ["false alarm", "false alarms", "false positive", "false positives", "fp", "missed", "false negative", "threshold"]):
+        if _has(q, ["false alarm", "false alarms", "false positive", "false positives", "fp", "missed", "false negative",
+                    "threshold", "انذار", "انذارات", "كاذبة", "فلتت", "العتبة", "الثريشولد"]):
             return self._false_alarms(q)
-        if types and _has(q, ["recall", "precision", "f1", "detect", "detected", "detection", "accuracy", "performance", "hardest", "well"]):
+        if types and _has(q, ["recall", "precision", "f1", "detect", "detected", "detection", "accuracy", "performance",
+                              "hardest", "well", "ريكول", "دقة", "بيكتشف", "اكتشاف", "اداء", "بيمسك"]):
             return self._class_perf(types)
-        if _has(q, ["hardest", "worst class", "weakest", "lowest recall", "most difficult"]):
+        if _has(q, ["hardest", "worst class", "weakest", "lowest recall", "most difficult", "اصعب", "اضعف"]):
             return self._class_perf([])
         if _has(q, ["best model", "which model", "compare model", "models", "model comparison", "algorithm", "algorithms",
-                    "accuracy", "f1", "precision", "recall", "roc", "pr-auc", "auc", "baseline", "أفضل"]) or models:
+                    "accuracy", "f1", "precision", "recall", "roc", "pr-auc", "auc", "baseline", "performance",
+                    "افضل", "احسن موديل", "الموديلات", "النماذج", "الخوارزميات", "دقة"]) or models:
             return self._models(task, models)
         if types and nums:
             return self._numeric_stat(types, nums, q)
         if types and _has(q, ["describe", "typical", "profile", "look like", "characteristic", "behave", "behaviour",
-                              "behavior", "service", "protocol", "port", "ports", "conn_state", "state"]):
+                              "behavior", "service", "protocol", "port", "ports", "conn_state", "state",
+                              "اوصف", "وصف", "شكل", "بروتوكول", "بورت"]):
             return self._profile(types)
         if _has(q, ["how many", "count", "number of", "distribution", "most common", "least common", "rarest", "frequent",
-                    "records", "rows", "size", "dataset", "عدد", "كام"]) or types:
+                    "records", "rows", "size", "dataset", "عدد", "كام", "كم", "توزيع", "الاكثر", "الاقل", "اندر"]) or types:
             return self._counts(types, q)
-        if _has(q, ["insight", "finding", "findings", "recommend", "recommendation"]):
+        if _has(q, ["insight", "insights", "finding", "findings", "recommend", "recommendation", "conclusion",
+                    "استنتاجات", "ملاحظات", "توصيات", "النتايج", "النتائج"]):
             return self._insights()
         return Answer(
             "I can only answer from this project's data and results, and I could not match that question to them. "
-            "Try one of the suggested questions (dataset counts, model metrics, per-class recall, confusions, feature "
-            "importance, false alarms, PCA, Isolation Forest / DBSCAN, attack profiles, or your uploaded file).",
+            "Try one of the suggested questions (describe the data, counts, model metrics, per-class recall, confusions, feature "
+            "importance, false alarms, PCA, Isolation Forest / DBSCAN, attack profiles, model versions, or your uploaded file).",
             "unknown")
+
+    def _describe(self):
+        d, df = self.r["dataset"], self.df
+        vc = df["type"].value_counts()
+        atk = vc.drop("normal", errors="ignore")
+        rows = [("dataset", d["name"]), ("raw rows × columns", f"{d['rows_raw']:,} × {d['columns_raw']}"),
+                ("exact duplicates removed", f"{d['duplicates_removed']:,}"), ("cleaned rows", f"{len(df):,}"),
+                ("attack share", f"{(df['label'] == 1).mean():.1%}"), ("classes", f"normal + {atk.size} attack types"),
+                ("largest / smallest attack", f"{atk.index[0]} ({atk.iloc[0]:,}) / {atk.index[-1]} ({atk.iloc[-1]:,})"),
+                ("model inputs", f"{len(F_RAW_INPUTS)} raw + 15 engineered = {d['n_model_features']} features → {d['n_encoded_features']} after encoding"),
+                ("excluded from models", ", ".join(d["dropped_columns"])),
+                ("train / test rows", f"{d['train_rows']:,} / {d['test_rows']:,} (stratified 80/20)")]
+        ev = pd.DataFrame(rows, columns=["property", "value"])
+        text = (f"The project uses the **{d['name']}** (UNSW Canberra, Zeek connection logs): **{d['rows_raw']:,} network "
+                f"connections × {d['columns_raw']} columns**. Each row is one flow, described by protocol/service/connection state, "
+                f"duration, bytes and packets in both directions, and optional DNS, SSL and HTTP fields (written as '-' when not "
+                f"applicable). Targets are `label` (normal/attack) and `type` (normal + {atk.size} attack types). After removing "
+                f"{d['duplicates_removed']:,} exact duplicates, {len(df):,} flows remain, {(df['label'] == 1).mean():.1%} of them "
+                f"attacks; the most frequent attack is **{atk.index[0]}** and the rarest **{atk.index[-1]}** "
+                f"({atk.iloc[-1]:,} rows). IP addresses, the source port and free-text fields are excluded from the models.")
+        return Answer(text, "describe_data", ev)
+
+    def _versions(self):
+        v = self.versions
+        if not v:
+            return Answer("Model-version details are not available (run scripts/verify_model_versions.py).", "versions")
+        cb, db = v["binary"]["candidate_notebook"], v["binary"]["deployed_app"]
+        ev = pd.DataFrame([{"version": "candidate (notebook / report)", "config": cb["config"], "F1": cb["f1"], "FP": cb["FP"], "FN": cb["FN"]},
+                           {"version": "deployed (app)", "config": db["config"], "F1": db["f1"], "FP": db["FP"], "FN": db["FN"]}])
+        text = (f"There are two binary Random-Forest versions. The **notebook candidate** ({cb['config']}) has FP {cb['FP']} / FN "
+                f"{cb['FN']} on the test set and is what the report's tables use. The **deployed copy** ({db['config']}) has FP "
+                f"{db['FP']} / FN {db['FN']} and produced `test_predictions.csv.gz`; re-scoring the test set reproduces those "
+                f"predictions exactly. Both have F1 {db['f1']}. Multiclass: candidate macro-F1 {v['multiclass']['candidate_notebook']['macro_f1']}, "
+                f"deployed {v['multiclass']['deployed_app']['macro_f1']}.")
+        return Answer(text, "versions", ev)
 
     # ----------------------------------------------------------- intents
     def _help(self):
@@ -316,6 +402,11 @@ class ProjectAssistant:
                 f"src_ip, dst_ip and src_port. The extra score comes from memorising which lab machines were attackers, which would "
                 f"not transfer to another network, so those columns were dropped (data-leakage prevention). "
                 f"Dropped columns: {', '.join(self.r['dataset']['dropped_columns'])}.")
+        if self.versions:
+            nd = self.versions["near_duplicate_check"]
+            text += (f" A second check: {nd['test_rows_with_identical_train_vector']:,} test rows share all 33 model inputs with a "
+                     f"train row. On the {nd['test_rows_with_unseen_vector']:,} test rows with unseen inputs the deployed binary F1 is "
+                     f"{nd['binary_unseen']['f1']} (vs {nd['binary_seen']['f1']} on the shared ones), so this does not inflate the result much.")
         return Answer(text, "leakage", ev)
 
     def _feature_selection(self):
@@ -345,7 +436,8 @@ class ProjectAssistant:
                 + (f" Isolation Forest marks {n_anom:,} flows as anomalous." if n_anom is not None else ""))
         if "type" in up.columns:  # ground truth available (e.g. the sample file)
             acc = (up["type"] == up["pred_type"]).mean()
-            text += f" Your file also contains true labels: type accuracy on it = {acc:.2%}."
+            text += (f" Your file also contains true labels: type accuracy on it = {acc:.2%}. If the file includes rows the models "
+                     f"were trained on (e.g. the project's own dataset), this is not a test score — see Model performance.")
         return Answer(text, "uploaded", ev)
 
 

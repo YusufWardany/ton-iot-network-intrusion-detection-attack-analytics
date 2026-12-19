@@ -1,0 +1,795 @@
+{
+ "source": "train_test_network.csv.gz",
+ "source_sha256": "42e22247ceab15bbf55bf39ce554da7b0904ce0486f312791e84e421ac3895ba",
+ "threshold": 0.5,
+ "rows": 211043,
+ "scored": 211043,
+ "failed": 0,
+ "seconds": 12.6,
+ "chunks": 9,
+ "counts": {
+  "attack": 161127,
+  "normal": 49916,
+  "anomalies": 148121
+ },
+ "risk": {
+  "Critical": 135812,
+  "High": 25002,
+  "Medium": 12393,
+  "Low": 37836
+ },
+ "pred_types": {
+  "normal": 49945,
+  "xss": 20254,
+  "scanning": 20055,
+  "ransomware": 20045,
+  "backdoor": 19997,
+  "ddos": 19973,
+  "password": 19964,
+  "dos": 19946,
+  "injection": 19775,
+  "mitm": 1089
+ },
+ "windows": [
+  {
+   "start": 0,
+   "end": 4396,
+   "flows": 4396,
+   "attacks": 4395,
+   "anomalies": 4269,
+   "true_type": "backdoor"
+  },
+  {
+   "start": 4396,
+   "end": 8793,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4307,
+   "true_type": "backdoor"
+  },
+  {
+   "start": 8793,
+   "end": 13190,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4326,
+   "true_type": "backdoor"
+  },
+  {
+   "start": 13190,
+   "end": 17586,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 4336,
+   "true_type": "backdoor"
+  },
+  {
+   "start": 17586,
+   "end": 21983,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4285,
+   "true_type": "backdoor"
+  },
+  {
+   "start": 21983,
+   "end": 26380,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 4309,
+   "true_type": "ddos"
+  },
+  {
+   "start": 26380,
+   "end": 30777,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 3334,
+   "true_type": "ddos"
+  },
+  {
+   "start": 30777,
+   "end": 35173,
+   "flows": 4396,
+   "attacks": 4395,
+   "anomalies": 2131,
+   "true_type": "ddos"
+  },
+  {
+   "start": 35173,
+   "end": 39570,
+   "flows": 4397,
+   "attacks": 4391,
+   "anomalies": 2899,
+   "true_type": "ddos"
+  },
+  {
+   "start": 39570,
+   "end": 43967,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 3955,
+   "true_type": "dos"
+  },
+  {
+   "start": 43967,
+   "end": 48364,
+   "flows": 4397,
+   "attacks": 4395,
+   "anomalies": 3832,
+   "true_type": "dos"
+  },
+  {
+   "start": 48364,
+   "end": 52760,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 3906,
+   "true_type": "dos"
+  },
+  {
+   "start": 52760,
+   "end": 57157,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 3950,
+   "true_type": "dos"
+  },
+  {
+   "start": 57157,
+   "end": 61554,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 3901,
+   "true_type": "dos"
+  },
+  {
+   "start": 61554,
+   "end": 65950,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 4301,
+   "true_type": "injection"
+  },
+  {
+   "start": 65950,
+   "end": 70347,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4288,
+   "true_type": "injection"
+  },
+  {
+   "start": 70347,
+   "end": 74744,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 4287,
+   "true_type": "injection"
+  },
+  {
+   "start": 74744,
+   "end": 79141,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4218,
+   "true_type": "injection"
+  },
+  {
+   "start": 79141,
+   "end": 83537,
+   "flows": 4396,
+   "attacks": 1896,
+   "anomalies": 3275,
+   "true_type": "normal"
+  },
+  {
+   "start": 83537,
+   "end": 87934,
+   "flows": 4397,
+   "attacks": 0,
+   "anomalies": 3050,
+   "true_type": "normal"
+  },
+  {
+   "start": 87934,
+   "end": 92331,
+   "flows": 4397,
+   "attacks": 1,
+   "anomalies": 2747,
+   "true_type": "normal"
+  },
+  {
+   "start": 92331,
+   "end": 96728,
+   "flows": 4397,
+   "attacks": 18,
+   "anomalies": 316,
+   "true_type": "normal"
+  },
+  {
+   "start": 96728,
+   "end": 101124,
+   "flows": 4396,
+   "attacks": 10,
+   "anomalies": 442,
+   "true_type": "normal"
+  },
+  {
+   "start": 101124,
+   "end": 105521,
+   "flows": 4397,
+   "attacks": 5,
+   "anomalies": 791,
+   "true_type": "normal"
+  },
+  {
+   "start": 105521,
+   "end": 109918,
+   "flows": 4397,
+   "attacks": 8,
+   "anomalies": 731,
+   "true_type": "normal"
+  },
+  {
+   "start": 109918,
+   "end": 114314,
+   "flows": 4396,
+   "attacks": 30,
+   "anomalies": 795,
+   "true_type": "normal"
+  },
+  {
+   "start": 114314,
+   "end": 118711,
+   "flows": 4397,
+   "attacks": 24,
+   "anomalies": 644,
+   "true_type": "normal"
+  },
+  {
+   "start": 118711,
+   "end": 123108,
+   "flows": 4397,
+   "attacks": 12,
+   "anomalies": 382,
+   "true_type": "normal"
+  },
+  {
+   "start": 123108,
+   "end": 127505,
+   "flows": 4397,
+   "attacks": 0,
+   "anomalies": 318,
+   "true_type": "normal"
+  },
+  {
+   "start": 127505,
+   "end": 131901,
+   "flows": 4396,
+   "attacks": 859,
+   "anomalies": 1119,
+   "true_type": "normal"
+  },
+  {
+   "start": 131901,
+   "end": 136298,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 4391,
+   "true_type": "password"
+  },
+  {
+   "start": 136298,
+   "end": 140695,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4376,
+   "true_type": "password"
+  },
+  {
+   "start": 140695,
+   "end": 145092,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4390,
+   "true_type": "password"
+  },
+  {
+   "start": 145092,
+   "end": 149488,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 4383,
+   "true_type": "password"
+  },
+  {
+   "start": 149488,
+   "end": 153885,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4145,
+   "true_type": "ransomware"
+  },
+  {
+   "start": 153885,
+   "end": 158282,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4093,
+   "true_type": "ransomware"
+  },
+  {
+   "start": 158282,
+   "end": 162678,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 4091,
+   "true_type": "ransomware"
+  },
+  {
+   "start": 162678,
+   "end": 167075,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4011,
+   "true_type": "ransomware"
+  },
+  {
+   "start": 167075,
+   "end": 171472,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 3783,
+   "true_type": "ransomware"
+  },
+  {
+   "start": 171472,
+   "end": 175869,
+   "flows": 4397,
+   "attacks": 4396,
+   "anomalies": 1251,
+   "true_type": "scanning"
+  },
+  {
+   "start": 175869,
+   "end": 180265,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 1281,
+   "true_type": "scanning"
+  },
+  {
+   "start": 180265,
+   "end": 184662,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 1636,
+   "true_type": "scanning"
+  },
+  {
+   "start": 184662,
+   "end": 189059,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 1603,
+   "true_type": "scanning"
+  },
+  {
+   "start": 189059,
+   "end": 193456,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 2969,
+   "true_type": "xss"
+  },
+  {
+   "start": 193456,
+   "end": 197852,
+   "flows": 4396,
+   "attacks": 4396,
+   "anomalies": 4243,
+   "true_type": "xss"
+  },
+  {
+   "start": 197852,
+   "end": 202249,
+   "flows": 4397,
+   "attacks": 4394,
+   "anomalies": 4188,
+   "true_type": "xss"
+  },
+  {
+   "start": 202249,
+   "end": 206646,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 4118,
+   "true_type": "xss"
+  },
+  {
+   "start": 206646,
+   "end": 211043,
+   "flows": 4397,
+   "attacks": 4397,
+   "anomalies": 3725,
+   "true_type": "xss"
+  }
+ ],
+ "iso_percentiles": {
+  "80": 0.490059399986467,
+  "85": 0.5022061608299627,
+  "90": 0.5216525862690189,
+  "95": 0.5846941229372773,
+  "97": 0.5962620486832427,
+  "99": 0.6855043675581975
+ },
+ "iso_test_metrics": {
+  "80": {
+   "threshold": 0.4901,
+   "recall": 0.9552,
+   "precision": 0.9425,
+   "false_alarm_rate": 0.2059,
+   "flagged_pct": 78.98
+  },
+  "85": {
+   "threshold": 0.5022,
+   "recall": 0.9232,
+   "precision": 0.9547,
+   "false_alarm_rate": 0.1546,
+   "flagged_pct": 75.35
+  },
+  "90": {
+   "threshold": 0.5217,
+   "recall": 0.8288,
+   "precision": 0.9657,
+   "false_alarm_rate": 0.1041,
+   "flagged_pct": 66.89
+  },
+  "95": {
+   "threshold": 0.5847,
+   "recall": 0.0668,
+   "precision": 0.8287,
+   "false_alarm_rate": 0.0488,
+   "flagged_pct": 6.28
+  },
+  "97": {
+   "threshold": 0.5963,
+   "recall": 0.0185,
+   "precision": 0.6811,
+   "false_alarm_rate": 0.0306,
+   "flagged_pct": 2.12
+  },
+  "99": {
+   "threshold": 0.6855,
+   "recall": 0.0,
+   "precision": 0.0,
+   "false_alarm_rate": 0.0106,
+   "flagged_pct": 0.23
+  }
+ },
+ "test_rows": 38095,
+ "iso_normal_train_rows": 33632,
+ "hot": [
+  {
+   "row_number": 20007,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "18.184.104.180",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "SF",
+   "dst_port": 8080,
+   "src_bytes": 1223664,
+   "dst_bytes": 713081,
+   "p_attack": 1.0,
+   "anomaly_score": 0.6335863795114757,
+   "risk_level": "Critical",
+   "pred_type": "ddos",
+   "type": "ddos"
+  },
+  {
+   "row_number": 20019,
+   "src_ip": "192.168.1.31",
+   "dst_ip": "52.59.177.21",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "OTH",
+   "dst_port": 8080,
+   "src_bytes": 1086613,
+   "dst_bytes": 633594,
+   "p_attack": 1.0,
+   "anomaly_score": 0.6358923188926552,
+   "risk_level": "Critical",
+   "pred_type": "ddos",
+   "type": "ddos"
+  },
+  {
+   "row_number": 20223,
+   "src_ip": "192.168.1.31",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 84,
+   "dst_bytes": 424,
+   "p_attack": 1.0,
+   "anomaly_score": 0.53086178110699,
+   "risk_level": "Critical",
+   "pred_type": "password",
+   "type": "ddos"
+  },
+  {
+   "row_number": 218,
+   "src_ip": "192.168.1.37",
+   "dst_ip": "192.168.1.193",
+   "proto": "tcp",
+   "service": "smb",
+   "conn_state": "RSTR",
+   "dst_port": 445,
+   "src_bytes": 4205,
+   "dst_bytes": 0,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5746625071888177,
+   "risk_level": "Critical",
+   "pred_type": "backdoor",
+   "type": "backdoor"
+  },
+  {
+   "row_number": 20026,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 84,
+   "dst_bytes": 424,
+   "p_attack": 1.0,
+   "anomaly_score": 0.52987523070838,
+   "risk_level": "Critical",
+   "pred_type": "dos",
+   "type": "ddos"
+  },
+  {
+   "row_number": 488,
+   "src_ip": "192.168.1.193",
+   "dst_ip": "192.168.1.33",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "SF",
+   "dst_port": 8080,
+   "src_bytes": 7991,
+   "dst_bytes": 415170,
+   "p_attack": 1.0,
+   "anomaly_score": 0.6240588521481631,
+   "risk_level": "Critical",
+   "pred_type": "backdoor",
+   "type": "backdoor"
+  },
+  {
+   "row_number": 20227,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 62,
+   "dst_bytes": 422,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5311145270109541,
+   "risk_level": "Critical",
+   "pred_type": "dos",
+   "type": "ddos"
+  },
+  {
+   "row_number": 31794,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 84,
+   "dst_bytes": 436,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5285008851527498,
+   "risk_level": "Critical",
+   "pred_type": "mitm",
+   "type": "ddos"
+  },
+  {
+   "row_number": 44203,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 90,
+   "dst_bytes": 474,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5322098873771501,
+   "risk_level": "Critical",
+   "pred_type": "password",
+   "type": "dos"
+  },
+  {
+   "row_number": 44159,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 86,
+   "dst_bytes": 235,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5240074426243405,
+   "risk_level": "Critical",
+   "pred_type": "mitm",
+   "type": "dos"
+  },
+  {
+   "row_number": 78781,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 80,
+   "dst_bytes": 248,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5230325017199597,
+   "risk_level": "Critical",
+   "pred_type": "injection",
+   "type": "injection"
+  },
+  {
+   "row_number": 80955,
+   "src_ip": "192.168.1.34",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 84,
+   "dst_bytes": 424,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5299812834259656,
+   "risk_level": "Critical",
+   "pred_type": "scanning",
+   "type": "mitm"
+  },
+  {
+   "row_number": 80111,
+   "src_ip": "192.168.1.34",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SF",
+   "dst_port": 53,
+   "src_bytes": 84,
+   "dst_bytes": 327,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5257768952132225,
+   "risk_level": "Critical",
+   "pred_type": "scanning",
+   "type": "mitm"
+  },
+  {
+   "row_number": 133381,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "203.122.222.157",
+   "proto": "udp",
+   "service": "-",
+   "conn_state": "SF",
+   "dst_port": 123,
+   "src_bytes": 48,
+   "dst_bytes": 48,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5233167836745455,
+   "risk_level": "Critical",
+   "pred_type": "injection",
+   "type": "password"
+  },
+  {
+   "row_number": 153805,
+   "src_ip": "192.168.1.37",
+   "dst_ip": "192.168.1.193",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "OTH",
+   "dst_port": 49199,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5797274511472194,
+   "risk_level": "Critical",
+   "pred_type": "ransomware",
+   "type": "ransomware"
+  },
+  {
+   "row_number": 153811,
+   "src_ip": "192.168.1.37",
+   "dst_ip": "192.168.1.193",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "OTH",
+   "dst_port": 49199,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 1.0,
+   "anomaly_score": 0.5901185519039788,
+   "risk_level": "Critical",
+   "pred_type": "ransomware",
+   "type": "ransomware"
+  },
+  {
+   "row_number": 24914,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.190",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "S0",
+   "dst_port": 80,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 0.9999879972436148,
+   "anomaly_score": 0.5231217663686314,
+   "risk_level": "Critical",
+   "pred_type": "xss",
+   "type": "ddos"
+  },
+  {
+   "row_number": 140468,
+   "src_ip": "192.168.1.30",
+   "dst_ip": "192.168.1.195",
+   "proto": "tcp",
+   "service": "-",
+   "conn_state": "S0",
+   "dst_port": 80,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 0.9999879972436148,
+   "anomaly_score": 0.5231217663686314,
+   "risk_level": "Critical",
+   "pred_type": "xss",
+   "type": "password"
+  },
+  {
+   "row_number": 80495,
+   "src_ip": "192.168.1.31",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SHR",
+   "dst_port": 53,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 0.87,
+   "anomaly_score": 0.5814792943077188,
+   "risk_level": "High",
+   "pred_type": "normal",
+   "type": "mitm"
+  },
+  {
+   "row_number": 174490,
+   "src_ip": "192.168.1.32",
+   "dst_ip": "192.168.1.1",
+   "proto": "udp",
+   "service": "dns",
+   "conn_state": "SHR",
+   "dst_port": 53,
+   "src_bytes": 0,
+   "dst_bytes": 0,
+   "p_attack": 0.87,
+   "anomaly_score": 0.5814792943077188,
+   "risk_level": "High",
+   "pred_type": "normal",
+   "type": "scanning"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Unit tests (models, scoring, explanations, alerts, replay, report, What-If, assistant)
+        run: python -m pytest -q tests/
+      - name: Smoke-test every dashboard page
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          import sys
+          sys.path.insert(0, ".")
+          from src.ctx import PAGES
+          at = AppTest.from_file("app.py", default_timeout=300); at.run()
+          bad = []
+          for p in PAGES:
+              at.session_state["nav"] = p; at.run()
+              if at.exception:
+                  bad.append((p, at.exception[0].message[:300]))
+              print(("OK   " if not at.exception else "FAIL ") + p)
+          sys.exit(1 if bad else 0)
+          PY

@@ -46,9 +46,10 @@ MODEL_FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 REQUIRED_INPUT_COLS = RAW_NUMERIC + RAW_CATEGORICAL   # what an uploaded CSV must contain
 
 
-def clean_raw(df: pd.DataFrame) -> pd.DataFrame:
+def clean_raw(df: pd.DataFrame, *, copy: bool = True) -> pd.DataFrame:
     """Fix column names, unify the '-' placeholder and enforce data types."""
-    df = df.copy()
+    if copy:
+        df = df.copy()
     df.columns = [str(c).replace("﻿", "").strip() for c in df.columns]
     for c in RAW_NUMERIC:
         if c in df.columns:
@@ -128,16 +129,28 @@ def make_pipeline(model, **pre_kwargs):
                      ("model", model)])
 
 
-def validate_input(df: pd.DataFrame):
-    """Check an uploaded CSV before scoring. Returns (clean_df, errors, warnings)."""
+import os
+# Optional resource limit (None = unlimited). Set NID_MAX_ROWS in the environment / Streamlit secrets to cap uploads.
+MAX_ROWS = int(os.environ["NID_MAX_ROWS"]) if os.environ.get("NID_MAX_ROWS", "").isdigit() else None
+
+
+def check_columns(columns) -> list[str]:
+    """Header-only check used before chunked reading. Returns error messages (empty = OK)."""
+    cols = [str(c).replace("\ufeff", "").strip() for c in columns]
+    missing = [c for c in REQUIRED_INPUT_COLS if c not in cols]
+    return ["Missing required columns: " + ", ".join(missing)] if missing else []
+
+
+def validate_input(df: pd.DataFrame, max_rows: int | None = None):
+    """Check an uploaded CSV (or one chunk of it) before scoring. Returns (clean_df, errors, warnings).
+    There is no fixed row limit: `max_rows` (or env NID_MAX_ROWS) is an optional, configurable cap."""
     errors, warnings = [], []
     if df is None or len(df) == 0:
         return None, ["The file is empty."], warnings
     df = df.copy()
     df.columns = [str(c).replace("﻿", "").strip() for c in df.columns]
-    missing = [c for c in REQUIRED_INPUT_COLS if c not in df.columns]
-    if missing:
-        errors.append("Missing required columns: " + ", ".join(missing))
+    errors += check_columns(df.columns)
+    if errors:
         return None, errors, warnings
     for c in RAW_NUMERIC:
         bad = pd.to_numeric(df[c], errors="coerce").isna() & df[c].notna()
@@ -146,6 +159,7 @@ def validate_input(df: pd.DataFrame):
         neg = (pd.to_numeric(df[c], errors="coerce") < 0).sum()
         if neg and c != "dst_port":
             warnings.append(f"{int(neg)} negative value(s) in '{c}' were clipped to 0.")
-    if len(df) > 200_000:
-        errors.append("File too large: please upload at most 200,000 rows.")
+    cap = max_rows if max_rows is not None else MAX_ROWS
+    if cap is not None and len(df) > cap:
+        errors.append(f"File has {len(df):,} rows; this deployment is configured for at most {cap:,} rows (NID_MAX_ROWS).")
     return (None if errors else df), errors, warnings

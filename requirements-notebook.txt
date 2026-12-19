@@ -4,3 +4,5 @@ matplotlib
 seaborn
 imbalanced-learn
 jupyter
+pyarrow          # needed by scripts/build_graduation_handover.py (parquet output)
+pytest

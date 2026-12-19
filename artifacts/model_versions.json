@@ -1,0 +1,73 @@
+{
+  "test_rows": 38095,
+  "deployed_reproduces_saved_predictions": {
+    "max_abs_diff_p_attack": 0.0,
+    "pred_type_identical": true
+  },
+  "binary": {
+    "candidate_notebook": {
+      "name": "Random Forest",
+      "source": "notebook 01 \u00a77 (project_results.json binary.test)",
+      "config": "RandomForest 150 trees, max_depth=None",
+      "used_for": "report Table 3, \u00a77.3 threshold table, \u00a711 error analysis",
+      "precision": 0.9987,
+      "recall": 0.9994,
+      "f1": 0.9991,
+      "false_alarm_rate": 0.0045,
+      "FP": 38,
+      "FN": 18
+    },
+    "deployed_app": {
+      "name": "compact copy of the candidate",
+      "source": "models/binary_model.joblib + artifacts/test_predictions.csv.gz",
+      "config": "RandomForest 100 trees, max_depth=25",
+      "used_for": "Streamlit app, What-If, assistant",
+      "rows": 38095,
+      "precision": 0.9987,
+      "recall": 0.9994,
+      "f1": 0.9991,
+      "false_alarm_rate": 0.0045,
+      "FP": 38,
+      "FN": 17
+    }
+  },
+  "multiclass": {
+    "candidate_notebook": {
+      "name": "RF tuned (no weighting)",
+      "macro_f1": 0.9679,
+      "accuracy": 0.988,
+      "mitm_recall": 0.8173
+    },
+    "deployed_app": {
+      "config": "RandomForest 100 trees, max_depth=25",
+      "macro_f1": 0.9687,
+      "accuracy": 0.9881,
+      "mitm_recall": 0.8269
+    }
+  },
+  "near_duplicate_check": {
+    "note": "Test rows whose 33 model-input values also occur in train (differ only in IP/port/text). Deployed models.",
+    "test_rows_with_identical_train_vector": 18471,
+    "test_rows_with_unseen_vector": 19624,
+    "binary_seen": {
+      "rows": 18471,
+      "precision": 0.9993,
+      "recall": 1.0,
+      "f1": 0.9996,
+      "false_alarm_rate": 0.0029,
+      "FP": 11,
+      "FN": 0
+    },
+    "binary_unseen": {
+      "rows": 19624,
+      "precision": 0.9982,
+      "recall": 0.9989,
+      "f1": 0.9985,
+      "false_alarm_rate": 0.0059,
+      "FP": 27,
+      "FN": 17
+    },
+    "multiclass_macro_f1_seen": 0.9196,
+    "multiclass_macro_f1_unseen": 0.9638
+  }
+}
