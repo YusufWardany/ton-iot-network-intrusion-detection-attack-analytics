@@ -63,6 +63,11 @@ The app has 13 pages. [Open the demo](https://yusufwardany-ton-iot-network-intru
 ## Data
 [TON_IoT](https://research.unsw.edu.au/projects/toniot-datasets) network dataset (UNSW Canberra): 211,043 connections, 190,474 after removing duplicates.
 
+Ready-to-use files in [`data/`](data/):
+- `train_test_network.csv.gz`: the original data
+- `cleaned_network_dataset.csv`: cleaned data, 190,474 flows
+- `engineered_network_features.csv`: the 48 model features (33 raw + 15 engineered) with labels
+
 ## Built with
 Python · scikit-learn · pandas · Streamlit · Plotly · pytest · GitHub Actions
 
@@ -73,6 +78,8 @@ cd ton-iot-network-intrusion-detection-attack-analytics
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+On Windows you can also double-click `run_app.bat` (it expects a `.venv` folder next to it).
 
 ## Learn more
 - 📄 [Project report](report/Project_Report.pdf)

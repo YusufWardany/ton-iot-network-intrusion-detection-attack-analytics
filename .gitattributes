@@ -3,3 +3,5 @@
 *.joblib binary
 *.gz binary
 *.pdf binary
+*.bat text eol=crlf
+data/*.csv -text
