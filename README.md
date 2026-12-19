@@ -2,11 +2,16 @@
 
 Detect cyberattacks in IoT network traffic with machine learning, and explore the results in an interactive dashboard.
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)
 [![tests](https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.13-blue)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.68-ff4b4b)
 
-### 🔗 [Open the live demo](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)
+## 🚀 Try it live
+**👉 [https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)**
+
+No install needed. Open the link, then try *Live traffic replay*, *Score traffic* or the *What-If simulator*.
+_The app sleeps when nobody uses it. If you see a "wake up" button, click it and wait a minute._
 
 ## What it does
 - **Finds attacks:** is a network connection normal or an attack?
