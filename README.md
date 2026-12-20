@@ -191,7 +191,11 @@ Python · scikit-learn · pandas · Streamlit · Plotly · pytest · GitHub Acti
 - 📖 [Full technical documentation](docs/DETAILS.md)
 
 ## 👥 Team
-
-**AIE323 Data Mining · Project 4 · Alamein International University**
-
-Youssif Yasser Said · Aseel Muhammed Elsayed · Yehia Hassan Ahmed · Aya Nasser Mohamed · Sama Mohamed Mahmoud ·  Sara Ashraf Ali
+| Name | ID |
+|---|---|
+| Youssif Yasser Said | 22100809 |
+| Aseel Muhammed Elsayed | 23101366 |
+| Yehia Hassan Ahmed | 22101071 |
+| Aya Nasser Mohamed | 24100509 |
+| Sama Mohamed Mahmoud | 23101394 |
+| Sara Ashraf Ali | 24100557 |
