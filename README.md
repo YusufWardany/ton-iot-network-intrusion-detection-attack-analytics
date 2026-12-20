@@ -1,82 +1,167 @@
+<div align="center">
+
 # 🛡️ IoT Network Intrusion Detection
 
-Detect cyberattacks in IoT network traffic with machine learning, and explore the results in an interactive dashboard.
+**Machine learning that spots cyberattacks in IoT network traffic,<br>with an interactive dashboard to explore every result.**
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)
-[![tests](https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/python-3.13-blue)
-![Streamlit](https://img.shields.io/badge/streamlit-1.68-ff4b4b)
+<a href="https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/"><img src="https://img.shields.io/badge/%E2%96%B6%20LIVE%20DEMO-Open%20the%20app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live demo"></a>
 
-## 🚀 Try it live
-**👉 [https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)**
+<a href="https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml"><img src="https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<img src="https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white" alt="Python 3.13">
+<img src="https://img.shields.io/badge/scikit--learn-Random%20Forest%20%2B%20Isolation%20Forest-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+<img src="https://img.shields.io/badge/dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
 
-No install needed. Open the link, then try *Live traffic replay*, *Score traffic* or the *What-If simulator*.
-_The app sleeps when nobody uses it. If you see a "wake up" button, click it and wait a minute._
+<br>
 
-## What it does
-- **Finds attacks:** is a network connection normal or an attack?
-- **Names the attack:** scanning, DDoS, DoS, injection, password, backdoor, XSS, ransomware or MITM.
-- **Spots unusual traffic:** finds anomalies without using labels.
-- **Explains why:** shows why a flow was flagged.
-- **Bonus:** an AI assistant and a What-If simulator.
+<img src="docs/readme/hero.png" alt="Dashboard overview" width="92%">
 
-## Results
-Tested on 38,095 flows the models had never seen.
+</div>
 
-| Task | Model | Result |
-|---|---|---|
-| Attack vs normal | Random Forest | F1 **0.999**, recall 99.9%, false alarms **0.45%** |
-| Attack type (10 classes) | Random Forest | macro-F1 **0.97** |
-| Unusual traffic | Isolation Forest | ROC-AUC **0.905** |
+<br>
 
-## Dashboard
+## ✨ Highlights
+
+<div align="center">
+
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/01-overview.png" alt="Overview"><br>
-      <b>Overview</b><br>Threat level, key numbers and traffic timeline.
+    <td align="center"><h3>0.999</h3></td>
+    <td align="center"><h3>99.9%</h3></td>
+    <td align="center"><h3>0.45%</h3></td>
+    <td align="center"><h3>0.97</h3></td>
+    <td align="center"><h3>0.905</h3></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>F1 score<br>attack vs normal</sub></td>
+    <td align="center"><sub>attack<br>recall</sub></td>
+    <td align="center"><sub>false<br>alarms</sub></td>
+    <td align="center"><sub>macro-F1<br>10 attack types</sub></td>
+    <td align="center"><sub>ROC-AUC<br>unusual traffic</sub></td>
+  </tr>
+</table>
+
+<sub>Measured on 38,095 flows the models never saw during training.</sub>
+
+</div>
+
+## 🔍 What it does
+
+- **Finds attacks:** is a network connection normal or an attack?
+- **Names the attack:** scanning, DDoS, DoS, injection, password, backdoor, XSS, ransomware or MITM.
+- **Spots unusual traffic:** finds anomalies without using any labels.
+- **Explains its decisions:** shows why a flow was flagged.
+- **Bonus tools:** an AI assistant and a What-If simulator.
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    A["TON_IoT traffic<br/>211,043 flows"] --> B["Clean data +<br/>48 features"]
+    B --> C["Random Forest<br/>attack or normal?"]
+    B --> D["Random Forest<br/>which attack type?"]
+    B --> E["Isolation Forest<br/>unusual traffic?"]
+    C --> F["Streamlit<br/>dashboard"]
+    D --> F
+    E --> F
+```
+
+## 📸 Dashboard tour
+
+<div align="center">
+
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>Live traffic replay</b><br>
+      <sub>Real flows scored by the models as they stream in</sub><br><br>
+      <img src="docs/readme/live-replay.png" alt="Live traffic replay" width="100%">
+      <br><br>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/02-live-replay.png" alt="Live traffic replay"><br>
-      <b>Live traffic replay</b><br>Real traffic scored by the models in real time.
+    <td width="50%" valign="top" align="center">
+      <b>Score your own file</b><br>
+      <sub>Upload a CSV and get risk levels and attack types</sub><br><br>
+      <img src="docs/readme/score.png" alt="Score your own file" width="100%">
+      <br><br>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/03-score-traffic.png" alt="Score your own file"><br>
-      <b>Score your own file</b><br>Upload a CSV and get risk levels and attack types.
+    <td width="50%" valign="top" align="center">
+      <b>Alert center</b><br>
+      <sub>Critical alerts to review, acknowledge and export</sub><br><br>
+      <img src="docs/readme/alerts.png" alt="Alert center" width="100%">
+      <br><br>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/04-alert-center.png" alt="Alert center"><br>
-      <b>Alert center</b><br>Critical alerts, ready to review and export.
+    <td width="50%" valign="top" align="center">
+      <b>What-If simulator</b><br>
+      <sub>Change a flow and watch the prediction change</sub><br><br>
+      <img src="docs/readme/whatif.png" alt="What-If simulator" width="100%">
+      <br><br>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/07-whatif.png" alt="What-If simulator"><br>
-      <b>What-If simulator</b><br>Change a flow and see how the prediction changes.
+    <td width="50%" valign="top" align="center">
+      <b>AI assistant</b><br>
+      <sub>Ask questions about the data and models, with evidence</sub><br><br>
+      <img src="docs/readme/assistant.png" alt="AI assistant" width="100%">
+      <br><br>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/08-ai-assistant.png" alt="AI assistant"><br>
-      <b>AI assistant</b><br>Ask questions about the data and models.
+    <td width="50%" valign="top" align="center">
+      <b>Anomaly detection</b><br>
+      <sub>Recall vs false alarms for every threshold</sub><br><br>
+      <img src="docs/readme/anomaly.png" alt="Anomaly detection" width="100%">
+      <br><br>
     </td>
   </tr>
 </table>
 
-The app has 13 pages. [Open the demo](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/) to try them all.
+</div>
 
-## Data
-[TON_IoT](https://research.unsw.edu.au/projects/toniot-datasets) network dataset (UNSW Canberra): 211,043 connections, 190,474 after removing duplicates.
+<details>
+<summary><b>More screens</b> (anomaly detection, classifier, EDA, model performance)</summary>
+<br>
+<div align="center">
 
-Ready-to-use files in [`data/`](data/):
-- `train_test_network.csv.gz`: the original data
-- `cleaned_network_dataset.csv`: cleaned data, 190,474 flows
-- `engineered_network_features.csv`: the 48 model features (33 raw + 15 engineered) with labels
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>Overview</b><br>
+      <sub>Threat level, key numbers and the traffic timeline</sub><br><br>
+      <img src="docs/readme/overview.png" alt="Overview" width="100%">
+      <br><br>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>Attack-type classifier</b><br>
+      <sub>Per-class results and confusion matrix</sub><br><br>
+      <img src="docs/readme/classifier.png" alt="Attack-type classifier" width="100%">
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <b>EDA &amp; features</b><br>
+      <sub>Data quality and the 12 EDA figure groups</sub><br><br>
+      <img src="docs/readme/eda.png" alt="EDA &amp; features" width="100%">
+      <br><br>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <b>Model performance</b><br>
+      <sub>All candidate models side by side</sub><br><br>
+      <img src="docs/readme/performance.png" alt="Model performance" width="100%">
+      <br><br>
+    </td>
+  </tr>
+</table>
 
-## Built with
-Python · scikit-learn · pandas · Streamlit · Plotly · pytest · GitHub Actions
+</div>
 
-## Run it locally
+</details>
+
+The app has 13 pages in total. **[Open the live demo](https://yusufwardany-ton-iot-network-intrusion-detection-att-app-3fjv28.streamlit.app/)** to try them all.
+
+> The app sleeps when nobody is using it. If you see a "wake up" button, click it and wait about a minute.
+
+## ⚡ Quick start
+
 ```bash
 git clone https://github.com/YusufWardany/ton-iot-network-intrusion-detection-attack-analytics.git
 cd ton-iot-network-intrusion-detection-attack-analytics
@@ -86,11 +171,27 @@ streamlit run app.py
 
 On Windows you can also double-click `run_app.bat` (it expects a `.venv` folder next to it).
 
-## Learn more
-- 📄 [Project report](report/Project_Report.pdf)
-- 📚 [Full technical documentation](docs/DETAILS.md)
+## 📊 Data
 
-## Team
-AIE323 Data Mining, Project 4 · Alamein International University
+[TON_IoT](https://research.unsw.edu.au/projects/toniot-datasets) network dataset (UNSW Canberra): 211,043 connections, 190,474 after removing duplicates.
+
+| File in [`data/`](data/) | What it is |
+|---|---|
+| `train_test_network.csv.gz` | The original data |
+| `cleaned_network_dataset.csv` | Cleaned data, 190,474 flows |
+| `engineered_network_features.csv` | The 48 model features (33 raw + 15 engineered) with labels |
+
+## 🧰 Built with
+
+Python · scikit-learn · pandas · Streamlit · Plotly · pytest · GitHub Actions
+
+## 📚 More
+
+- 📄 [Project report (PDF)](report/Project_Report.pdf)
+- 📖 [Full technical documentation](docs/DETAILS.md)
+
+## 👥 Team
+
+**AIE323 Data Mining · Project 4 · Alamein International University**
 
 Aseel Muhammed Elsayed · Yehia Hassan Ahmed · Aya Nasser Mohamed · Sama Mohamed Mahmoud · Youssif Yasser Said · Sara Ashraf Ali
